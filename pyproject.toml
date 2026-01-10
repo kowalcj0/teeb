@@ -52,6 +52,6 @@ venv = ".venv"
 include = ["src"]
 reportMissingTypeStubs = false
 executionEnvironments = [
-  { root = "src/tests", reportPrivateUsage = false},
+  { root = "tests", reportPrivateUsage = false},
   { root = "src" }
 ]
