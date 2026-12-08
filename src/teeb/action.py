@@ -1,4 +1,5 @@
 import os
+import shlex
 import sys
 from pathlib import Path
 from subprocess import Popen
@@ -412,13 +413,7 @@ def what_to_do_with_cue(directory: str) -> None:
                         send2trash(cue_path)
                         print(f"Moved '{cue_path}' to trash bin")
                     elif cue_decision == "p":
-                        escaped_cue_path = (
-                            cue_path.replace(" ", "\ ")
-                            .replace("'", "\\'")
-                            .replace("(", "\(")
-                            .replace(")", "\)")
-                        )
-                        cmd = f"flacon -s {escaped_cue_path}"
+                        cmd = f"flacon -s {shlex.quote(cue_path)}"
                         return_code, std = process_command(cmd)
                         if return_code == 0:
                             print(f"Flacon successfully processed '{cue_path}'")
@@ -567,13 +562,7 @@ def what_to_do_with_cue(directory: str) -> None:
                         cue_file = cue_dir.cues[0]
                         cue_path = os.path.join(cue_dir.dir, cue_file)
                         cue = CueParser(cue_path)
-                        escaped_cue_path = (
-                            cue_path.replace(" ", r"\ ")
-                            .replace("'", r"\\'")
-                            .replace("(", r"\(")
-                            .replace(")", r"\)")
-                        )
-                        cmd = f"flacon -s {escaped_cue_path}"
+                        cmd = f"flacon -s {shlex.quote(cue_path)}"
                         print(cmd)
                         return_code, std = process_command(cmd)
                         if return_code == 0:
