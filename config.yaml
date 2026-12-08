@@ -1,0 +1,31 @@
+# Teeb Plugin Configuration
+#
+# This file controls the execution order and configuration of Teeb plugins
+#
+# execution_order: List of plugin names in the order they should be executed
+# plugin_configs: Configuration options for individual plugins
+
+plugins:
+  execution_order:
+    - delete_extra_files
+    - delete_extra_text_files
+    - lower_extentions
+    - change_extensions
+    - non_audio_files_to_lower_case
+    - replace_spaces_with_underscores
+    - convert_album_art_to_jpg
+    - move_album_art_files_to_album_dir
+    - what_to_do_with_cue
+    - clean_up_jpg_album_art_file_names
+    - delete_empty_directories
+
+  plugin_configs:
+    # Example plugin configuration
+    # delete_extra_files:
+    #   enabled: true
+    #   patterns:
+    #     - "*.tmp"
+    #     - "*.log"
+    
+    # convert_album_art_to_jpg:
+    #   quality: 90
