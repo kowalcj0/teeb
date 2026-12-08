@@ -6,6 +6,7 @@ from subprocess import Popen
 
 from send2trash import send2trash
 from wand.exceptions import WandRuntimeError
+from wand.color import Color
 from wand.image import Image
 
 import teeb.suggest
@@ -209,6 +210,10 @@ def convert_album_art_to_jpg(directory: str) -> None:
                 try:
                     with Image(filename=path) as image:
                         image.compression_quality = 90
+                        print("Replacing transparent background with solid color if needed")
+                        image.background_color = Color("white")
+                        #image.alpha_channel = False
+                        image.merge_layers("flatten")
                         image.save(filename=new_path)
                         try:
                             os.remove(path)
