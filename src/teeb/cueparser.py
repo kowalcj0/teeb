@@ -14,6 +14,8 @@ from copy import deepcopy
 
 import chardet
 
+logger = logging.getLogger(__name__)
+
 
 class CueParser:
     """Simple Cue Sheet file parser."""
@@ -48,7 +50,7 @@ class CueParser:
                 except ValueError:
                     print(f"Skipping invalid line: {line}")
                     continue
-                logging.debug(f"Command `{command}`. Args: {args}")
+                logger.debug(f"Command `{command}`. Args: {args}")
                 method = getattr(self, f"_cmd_{command.lower()}", None)
                 if method is not None:
                     method(args)
@@ -65,14 +67,14 @@ class CueParser:
                 pass
             track_data["POS_END_SAMPLES"] = track_end_pos
 
-        unique_track_files = list(set(track["FILE"] for track in self.tracks))
+        unique_track_files = list({track["FILE"] for track in self.tracks})
         if [self._context_global["FILE"]] != unique_track_files:
-            logging.debug(
+            logger.debug(
                 "Remove global FILE entry as it's different from track specific ones"
             )
             del self._context_global["FILE"]
         else:
-            logging.debug(
+            logger.debug(
                 "Remove track FILE entries as they're the same as the global one"
             )
             for idx in range(len(self.tracks)):

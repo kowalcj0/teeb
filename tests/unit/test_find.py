@@ -907,20 +907,22 @@ def test_nested_album_art_album_layout_case_1(album_layout_case_1):
         with mock.patch("os.walk", return_value=instance):
             album_path = instance[0][0]
             files_in_parent_directory = instance[0][2]
-            with mock.patch("os.listdir", return_value=files_in_parent_directory):
-                with mock.patch("os.path.isfile", return_value=True):
-                    result = teeb.find.nested_album_art(album_path)
-                    expected = {
-                        "case1": [
-                            {
-                                "art_dir": f"{album_path}/album_art",
-                                "art_files": ["cover.jpg", "back.jpg"],
-                                "parent_dir": PosixPath(album_path),
-                            }
-                        ],
-                        "case2": [],
-                    }
-                    assert result == expected
+            with (
+                mock.patch("os.listdir", return_value=files_in_parent_directory),
+                mock.patch("os.path.isfile", return_value=True),
+            ):
+                result = teeb.find.nested_album_art(album_path)
+                expected = {
+                    "case1": [
+                        {
+                            "art_dir": f"{album_path}/album_art",
+                            "art_files": ["cover.jpg", "back.jpg"],
+                            "parent_dir": PosixPath(album_path),
+                        }
+                    ],
+                    "case2": [],
+                }
+                assert result == expected
 
 
 def test_nested_album_art_album_layout_case_1a(album_layout_case_1a):
@@ -929,10 +931,12 @@ def test_nested_album_art_album_layout_case_1a(album_layout_case_1a):
         with mock.patch("os.walk", return_value=instance):
             album_path = instance[0][0]
             files_in_parent_directory = instance[0][2]
-            with mock.patch("os.listdir", return_value=files_in_parent_directory):
-                with mock.patch("os.path.isfile", return_value=True):
-                    result = teeb.find.nested_album_art(album_path)
-                    assert result == {"case1": [], "case2": []}
+            with (
+                mock.patch("os.listdir", return_value=files_in_parent_directory),
+                mock.patch("os.path.isfile", return_value=True),
+            ):
+                result = teeb.find.nested_album_art(album_path)
+                assert result == {"case1": [], "case2": []}
 
 
 def test_nested_album_art_album_layout_case_2a(album_layout_case_2a):
@@ -941,20 +945,22 @@ def test_nested_album_art_album_layout_case_2a(album_layout_case_2a):
         with mock.patch("os.walk", return_value=instance):
             album_path = instance[0][0]
             directories_in_album_directory = instance[0][1]
-            with mock.patch("os.listdir", return_value=directories_in_album_directory):
-                with mock.patch("os.path.isfile", return_value=False):
-                    result = teeb.find.nested_album_art(album_path)
-                    expected = {
-                        "case1": [],
-                        "case2": [
-                            {
-                                "art_dir": f"{album_path}/album_art",
-                                "art_files": ["cover.jpg", "back.jpg"],
-                                "parent_dir": PosixPath(album_path),
-                            }
-                        ],
-                    }
-                    assert result == expected
+            with (
+                mock.patch("os.listdir", return_value=directories_in_album_directory),
+                mock.patch("os.path.isfile", return_value=False),
+            ):
+                result = teeb.find.nested_album_art(album_path)
+                expected = {
+                    "case1": [],
+                    "case2": [
+                        {
+                            "art_dir": f"{album_path}/album_art",
+                            "art_files": ["cover.jpg", "back.jpg"],
+                            "parent_dir": PosixPath(album_path),
+                        }
+                    ],
+                }
+                assert result == expected
 
 
 def test_nested_album_art_album_layout_case_2b(album_layout_case_2b):
@@ -965,20 +971,22 @@ def test_nested_album_art_album_layout_case_2b(album_layout_case_2b):
         with mock.patch("os.walk", return_value=instance):
             album_path = instance[0][0]
             directories_in_album_directory = instance[0][1]
-            with mock.patch("os.listdir", return_value=directories_in_album_directory):
-                with mock.patch("os.path.isfile", return_value=False):
-                    result = teeb.find.nested_album_art(album_path)
-                    expected = {
-                        "case1": [],
-                        "case2": [
-                            {
-                                "art_dir": f"{album_path}/album_art",
-                                "art_files": ["cover.jpg", "back.jpg"],
-                                "parent_dir": PosixPath(album_path),
-                            }
-                        ],
-                    }
-                    assert result == expected
+            with (
+                mock.patch("os.listdir", return_value=directories_in_album_directory),
+                mock.patch("os.path.isfile", return_value=False),
+            ):
+                result = teeb.find.nested_album_art(album_path)
+                expected = {
+                    "case1": [],
+                    "case2": [
+                        {
+                            "art_dir": f"{album_path}/album_art",
+                            "art_files": ["cover.jpg", "back.jpg"],
+                            "parent_dir": PosixPath(album_path),
+                        }
+                    ],
+                }
+                assert result == expected
 
 
 def test_nested_album_art_album_layout_case_2c(album_layout_case_2c):
@@ -1011,10 +1019,12 @@ def test_nested_album_art_album_layout_case_2c(album_layout_case_2c):
                 ],
             }
             directories_in_album_directory = instance[0][1]
-            with mock.patch("os.listdir", return_value=directories_in_album_directory):
-                with mock.patch("os.path.isfile", return_value=False):
-                    result = teeb.find.nested_album_art(album_path)
-                    assert result == expected
+            with (
+                mock.patch("os.listdir", return_value=directories_in_album_directory),
+                mock.patch("os.path.isfile", return_value=False),
+            ):
+                result = teeb.find.nested_album_art(album_path)
+                assert result == expected
 
 
 def test_nested_album_art_no_audio_files_in_parent_directory(album_layout_case_2d):
@@ -1033,10 +1043,12 @@ def test_nested_album_art_no_audio_files_in_parent_directory(album_layout_case_2
                 ],
             }
             directories_in_album_directory = instance[0][1]
-            with mock.patch("os.listdir", return_value=directories_in_album_directory):
-                with mock.patch("os.path.isfile", return_value=False):
-                    result = teeb.find.nested_album_art(album_path)
-                    assert result == expected
+            with (
+                mock.patch("os.listdir", return_value=directories_in_album_directory),
+                mock.patch("os.path.isfile", return_value=False),
+            ):
+                result = teeb.find.nested_album_art(album_path)
+                assert result == expected
 
 
 def test_nested_album_art_no_audio_files(album_layout_case_2e):
@@ -1045,7 +1057,9 @@ def test_nested_album_art_no_audio_files(album_layout_case_2e):
         with mock.patch("os.walk", return_value=instance):
             album_path = instance[0][0]
             directories_in_album_directory = instance[0][1]
-            with mock.patch("os.listdir", return_value=directories_in_album_directory):
-                with mock.patch("os.path.isfile", return_value=False):
-                    result = teeb.find.nested_album_art(album_path)
-                    assert result == {"case1": [], "case2": []}
+            with (
+                mock.patch("os.listdir", return_value=directories_in_album_directory),
+                mock.patch("os.path.isfile", return_value=False),
+            ):
+                result = teeb.find.nested_album_art(album_path)
+                assert result == {"case1": [], "case2": []}

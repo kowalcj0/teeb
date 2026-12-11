@@ -75,4 +75,4 @@ def new_art_file_name(filename: str) -> list[str]:
 
     suggestions: set[str] = {f"{name}{extension}" for name in suggestions}
 
-    return sorted(list(suggestions))
+    return sorted(suggestions)
