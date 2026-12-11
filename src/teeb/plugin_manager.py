@@ -1,11 +1,7 @@
 """Plugin manager for Teeb plugins."""
 
-import importlib
 from importlib.metadata import entry_points
-from pathlib import Path
-from typing import Dict, Any, List, Optional
-import importlib.util
-import sys
+from typing import Any
 
 import yaml
 
@@ -15,7 +11,7 @@ from teeb.plugin import TeebPlugin
 class PluginManager:
     """Manages discovery, loading, and execution of Teeb plugins."""
 
-    def __init__(self, config_path: Optional[str] = None):
+    def __init__(self, config_path: str | None = None):
         """Initialize plugin manager.
 
         Args:
@@ -24,7 +20,7 @@ class PluginManager:
         self.config = self._load_config(config_path)
         self.plugins = self._discover_plugins()
 
-    def _load_config(self, config_path: Optional[str]) -> Dict[str, Any]:
+    def _load_config(self, config_path: str | None) -> dict[str, Any]:
         """Load configuration from YAML file.
 
         Args:
@@ -63,7 +59,7 @@ class PluginManager:
         except (FileNotFoundError, yaml.YAMLError):
             return default_config
 
-    def _discover_plugins(self) -> Dict[str, TeebPlugin]:
+    def _discover_plugins(self) -> dict[str, TeebPlugin]:
         """Discover plugins using entry points and local plugins directory.
 
         Returns:
@@ -84,7 +80,7 @@ class PluginManager:
                 plugin_class = entry_point.load()
                 plugin = plugin_class()
                 plugins[plugin.get_name()] = plugin
-            except Exception as e:
+            except Exception as e:  # noqa: BLE001 - a broken plugin must not stop the others from loading
                 print(f"Failed to load plugin {entry_point.name}: {e}")
 
         # Fallback: Load plugins from local plugins directory
@@ -110,7 +106,7 @@ class PluginManager:
                 try:
                     plugin = plugin_class()
                     plugins[plugin.get_name()] = plugin
-                except Exception as e:
+                except Exception as e:  # noqa: BLE001 - a broken plugin must not stop the others from loading
                     print(f"Failed to load local plugin {plugin_class.__name__}: {e}")
 
         except ImportError as e:
@@ -118,7 +114,7 @@ class PluginManager:
 
         return plugins
 
-    def get_available_plugins(self) -> List[str]:
+    def get_available_plugins(self) -> list[str]:
         """Get list of available plugin names.
 
         Returns:
@@ -142,7 +138,7 @@ class PluginManager:
             else:
                 print(f"Plugin {plugin_name} not found, skipping...")
 
-    def get_plugin_info(self, plugin_name: str) -> Optional[Dict[str, Any]]:
+    def get_plugin_info(self, plugin_name: str) -> dict[str, Any] | None:
         """Get information about a specific plugin.
 
         Args:

@@ -6,6 +6,8 @@ import teeb.data_type
 import teeb.default
 import teeb.suggest
 
+logger = logging.getLogger(__name__)
+
 
 def extra_files(directory: str) -> list[str]:
     """Find extra files, like .accurip .m3u"""
@@ -62,7 +64,7 @@ def files_to_change_extension(directory: str) -> list[str]:
     for sub_dir, directories, files in os.walk(directory):
         for filename in files:
             extension = Path(filename).suffix[1:]
-            if extension.lower() in teeb.default.change_extension_mapping.keys():
+            if extension.lower() in teeb.default.change_extension_mapping:
                 filepath = os.path.join(sub_dir, filename)
                 result.append(filepath)
     return result
@@ -254,9 +256,9 @@ def nested_album_art(
             )
             if not audio_files:
                 path = Path(sub_dir)
-                logging.debug(f"Found art folder without audio files: {sub_dir}")
+                logger.debug(f"Found art folder without audio files: {sub_dir}")
                 if Path(directory) > path.parent or path == Path("."):
-                    logging.debug(f"Found art in audio-less album directory: {path}")
+                    logger.debug(f"Found art in audio-less album directory: {path}")
                     continue
                 parent = path.parent
                 parent_files = [
@@ -267,13 +269,14 @@ def nested_album_art(
                 if parent_files:
                     parent_audio_files = list(
                         filter(
-                            lambda f: Path(f).suffix[1:]
-                            in teeb.default.audio_extentions,
+                            lambda f: (
+                                Path(f).suffix[1:] in teeb.default.audio_extentions
+                            ),
                             parent_files,
                         )
                     )
                     if parent_audio_files:
-                        logging.debug(
+                        logger.debug(
                             f"CASE #1: There are audio files in album art parent directory: {parent}"
                         )
                         item = {
@@ -289,7 +292,7 @@ def nested_album_art(
                         if is_not_preferred_case(path, parent, name)
                     ]
                     if parent_directories:
-                        logging.debug(
+                        logger.debug(
                             f"CASE #2: There are ONLY directories in album art parent directory: {parent} -> {parent_directories}"
                         )
                         item = {

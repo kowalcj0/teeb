@@ -1,6 +1,7 @@
 """Example plugin demonstrating how to create custom Teeb plugins."""
 
-from typing import Dict, Any
+from typing import Any
+
 from teeb.plugin import TeebPlugin
 
 
@@ -13,7 +14,7 @@ class ExamplePlugin(TeebPlugin):
     def get_description(self) -> str:
         return "Example plugin that demonstrates how to create custom plugins"
 
-    def execute(self, directory: str, config: Dict[str, Any]) -> None:
+    def execute(self, directory: str, config: dict[str, Any]) -> None:
         """Execute the example plugin.
 
         Args:
@@ -35,7 +36,7 @@ class ExamplePlugin(TeebPlugin):
 
         print("Example plugin completed successfully!")
 
-    def validate_config(self, config: Dict[str, Any]) -> bool:
+    def validate_config(self, config: dict[str, Any]) -> bool:
         """Validate plugin configuration.
 
         Args:

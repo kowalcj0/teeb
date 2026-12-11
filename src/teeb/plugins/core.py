@@ -5,17 +5,17 @@ import shlex
 import sys
 from pathlib import Path
 from subprocess import Popen
-from typing import Dict, Any
+from typing import Any
 
 from send2trash import send2trash
 from wand.color import Color
 from wand.exceptions import WandRuntimeError
 from wand.image import Image
 
-from teeb.plugin import TeebPlugin
 from teeb import find
 from teeb.cueparser import CueParser
 from teeb.default import change_extension_mapping
+from teeb.plugin import TeebPlugin
 from teeb.prompt import prompt
 
 
@@ -28,7 +28,7 @@ class DeleteExtraFilesPlugin(TeebPlugin):
     def get_description(self) -> str:
         return "Delete extra files that don't belong in music directories"
 
-    def execute(self, directory: str, config: Dict[str, Any]) -> None:
+    def execute(self, directory: str, config: dict[str, Any]) -> None:
         filepaths = find.extra_files(directory)
         if not filepaths:
             print(f"No extra files found in: {directory}")
@@ -61,7 +61,7 @@ class DeleteExtraTextFilesPlugin(TeebPlugin):
     def get_description(self) -> str:
         return "Delete extra text files"
 
-    def execute(self, directory: str, config: Dict[str, Any]) -> None:
+    def execute(self, directory: str, config: dict[str, Any]) -> None:
         filepaths = find.extra_text_files(directory)
         if not filepaths:
             print(f"No extra text files found in: {directory}")
@@ -94,7 +94,7 @@ class LowerExtensionsPlugin(TeebPlugin):
     def get_description(self) -> str:
         return "Convert file extensions to lowercase"
 
-    def execute(self, directory: str, config: Dict[str, Any]) -> None:
+    def execute(self, directory: str, config: dict[str, Any]) -> None:
         filepaths = find.files_with_upper_case_extension(directory)
         if not filepaths:
             print(f"No files found with upper case extensions in: {directory}")
@@ -129,7 +129,7 @@ class NonAudioFilesToLowerCasePlugin(TeebPlugin):
     def get_description(self) -> str:
         return "Convert non-audio filenames to lowercase"
 
-    def execute(self, directory: str, config: Dict[str, Any]) -> None:
+    def execute(self, directory: str, config: dict[str, Any]) -> None:
         filepaths = find.non_audio_files_with_upper_case_characters(directory)
         if not filepaths:
             print(
@@ -168,7 +168,7 @@ class ChangeExtensionsPlugin(TeebPlugin):
     def get_description(self) -> str:
         return "Change file extensions according to predefined mapping"
 
-    def execute(self, directory: str, config: Dict[str, Any]) -> None:
+    def execute(self, directory: str, config: dict[str, Any]) -> None:
         filepaths = find.files_to_change_extension(directory)
         if not filepaths:
             print(f"No files found to change extensions in: {directory}")
@@ -206,7 +206,7 @@ class ReplaceSpacesWithUnderscoresPlugin(TeebPlugin):
     def get_description(self) -> str:
         return "Replace spaces with underscores in filenames and directories"
 
-    def execute(self, directory: str, config: Dict[str, Any]) -> None:
+    def execute(self, directory: str, config: dict[str, Any]) -> None:
         filepaths = find.directory_and_file_paths_with_spaces(directory)
         if not filepaths:
             print(f"No directories or files with white spaces found in: {directory}")
@@ -250,7 +250,7 @@ class ConvertAlbumArtToJpgPlugin(TeebPlugin):
     def get_description(self) -> str:
         return "Convert album art files to JPG format"
 
-    def execute(self, directory: str, config: Dict[str, Any]) -> None:
+    def execute(self, directory: str, config: dict[str, Any]) -> None:
         filepaths = find.album_art_files_to_convert(directory)
         if not filepaths:
             print("Non album art files found to convert to jpg")
@@ -266,9 +266,11 @@ class ConvertAlbumArtToJpgPlugin(TeebPlugin):
                     try:
                         with Image(filename=path) as image:
                             image.compression_quality = 90
-                            print("Replacing transparent background with solid color if needed")
+                            print(
+                                "Replacing transparent background with solid color if needed"
+                            )
                             image.background_color = Color("white")
-                            #image.alpha_channel = False
+                            # image.alpha_channel = False
                             image.merge_layers("flatten")
                             image.save(filename=new_path)
                             try:
@@ -294,7 +296,7 @@ class MoveAlbumArtFilesToAlbumDirPlugin(TeebPlugin):
     def get_description(self) -> str:
         return "Move album art files from subdirectories to parent directory"
 
-    def execute(self, directory: str, config: Dict[str, Any]) -> None:
+    def execute(self, directory: str, config: dict[str, Any]) -> None:
         art_directories = find.nested_album_art(directory)
         if art_directories["case1"]:
             print(
@@ -393,7 +395,7 @@ class WhatToDoWithCuePlugin(TeebPlugin):
     def get_description(self) -> str:
         return "Process CUE files and associated audio files"
 
-    def execute(self, directory: str, config: Dict[str, Any]) -> None:
+    def execute(self, directory: str, config: dict[str, Any]) -> None:
         cue_directories = find.cue_files_and_audio_files(directory)
         if not cue_directories:
             print(f"No cue files found in: {directory}")
@@ -425,17 +427,17 @@ class WhatToDoWithCuePlugin(TeebPlugin):
                         else:
                             print(
                                 f"'{cue_file}' refers to {len(cue.tracks)} tracks in "
-                                f"{len(set(t['FILE'] for t in cue.tracks))} file(s)"
+                                f"{len({t['FILE'] for t in cue.tracks})} file(s)"
                             )
                             print(
                                 "Files:\n*",
                                 "\n* ".join(
-                                    set(
+                                    {
                                         t.get("FILE", "NO FILE ENTRY!!!")
                                         for t in sorted(
                                             cue.tracks, key=lambda t: t["FILE"]
                                         )
-                                    )
+                                    }
                                 ),
                             )
                         print(
@@ -688,7 +690,7 @@ class CleanUpJpgAlbumArtFileNamesPlugin(TeebPlugin):
     def get_description(self) -> str:
         return "Clean up JPG album art filenames according to naming conventions"
 
-    def execute(self, directory: str, config: Dict[str, Any]) -> None:
+    def execute(self, directory: str, config: dict[str, Any]) -> None:
         filepaths = find.album_art_files(directory)
         if not filepaths:
             print(f"No jpg album art files found to clean-up in: {directory}")
@@ -782,7 +784,7 @@ class DeleteEmptyDirectoriesPlugin(TeebPlugin):
     def get_description(self) -> str:
         return "Delete empty directories"
 
-    def execute(self, directory: str, config: Dict[str, Any]) -> None:
+    def execute(self, directory: str, config: dict[str, Any]) -> None:
         empty = find.empty_directories(directory)
         if empty:
             print(f"Found {len(empty)} empty directories.")

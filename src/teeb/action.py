@@ -5,8 +5,8 @@ from pathlib import Path
 from subprocess import Popen
 
 from send2trash import send2trash
-from wand.exceptions import WandRuntimeError
 from wand.color import Color
+from wand.exceptions import WandRuntimeError
 from wand.image import Image
 
 import teeb.suggest
@@ -210,9 +210,11 @@ def convert_album_art_to_jpg(directory: str) -> None:
                 try:
                     with Image(filename=path) as image:
                         image.compression_quality = 90
-                        print("Replacing transparent background with solid color if needed")
+                        print(
+                            "Replacing transparent background with solid color if needed"
+                        )
                         image.background_color = Color("white")
-                        #image.alpha_channel = False
+                        # image.alpha_channel = False
                         image.merge_layers("flatten")
                         image.save(filename=new_path)
                         try:
@@ -387,15 +389,15 @@ def what_to_do_with_cue(directory: str) -> None:
                     else:
                         print(
                             f"'{cue_file}' refers to {len(cue.tracks)} tracks in "
-                            f"{len(set(t['FILE'] for t in cue.tracks))} file(s)"
+                            f"{len({t['FILE'] for t in cue.tracks})} file(s)"
                         )
                         print(
                             "Files:\n*",
                             "\n* ".join(
-                                set(
+                                {
                                     t.get("FILE", "NO FILE ENTRY!!!")
                                     for t in sorted(cue.tracks, key=lambda t: t["FILE"])
-                                )
+                                }
                             ),
                         )
                     print(

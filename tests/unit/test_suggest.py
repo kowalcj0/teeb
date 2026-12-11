@@ -1,10 +1,5 @@
 """Unit tests for file name suggestion functions."""
 
-from typing import (
-    List,
-    Optional,
-)
-
 import pytest
 
 import teeb.suggest
@@ -54,6 +49,6 @@ import teeb.suggest
         ("back_inlay.jpg", ["back.jpg", "inlay.jpg"]),
     ],
 )
-def test_new_art_file_name(filename: str, expected_suggestions: Optional[List[str]]):
+def test_new_art_file_name(filename: str, expected_suggestions: list[str] | None):
     suggestions = teeb.suggest.new_art_file_name(filename)
     assert suggestions == expected_suggestions
